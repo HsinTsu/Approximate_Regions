@@ -1,0 +1,77 @@
+{
+  "evaluation_type": "full_log",
+  "run_name": "full_log_evaluation",
+  "data_root": "../../data/processed",
+  "datasets": [
+    "Sepsis_Cases",
+    "Road_Traffic_Fine_Management_Process",
+    "Hospital_Billing",
+    "Loan_Application_Process",
+    "Volvo_IT_incident_and_problem_management"
+  ],
+  "methods": {
+    "approximate_regions": {
+      "thresholds": [
+        0.025,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "violation_cost_functions": [
+        "violation_cost_violating_freq_no_main",
+        "violation_cost_violating_freq"
+      ]
+    },
+    "classical_label_splitting": {},
+    "inductive_miner": {
+      "noise_thresholds": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    "ilp_miner": {
+      "alpha_values": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    }
+  },
+  "automatic_parameters": {
+    "view": "set",
+    "direction": "backward",
+    "window_quantile": 0.9,
+    "c_loop": 0.1,
+    "c_split": 0.1,
+    "c_cross": 0.02,
+    "min_self_loop_freq_ratio_to_state": 0.2,
+    "min_main_behaviour_coverage_ratio": 0.85,
+    "min_crossing_freq_ratio": 0.05
+  },
+  "timeouts": {
+    "discovery": 900,
+    "fitness": 900,
+    "precision": 900
+  },
+  "model_selection": {
+    "top_k": 1
+  },
+  "output": {
+    "directory": "../../out",
+    "resume": true,
+    "save_models": true,
+    "save_plots": true
+  }
+}

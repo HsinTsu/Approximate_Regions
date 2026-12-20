@@ -20,7 +20,7 @@ from evaluation.run_evaluation import execute
 from evaluation.utils import ResultStore, file_hash, read_csv
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIGS = ROOT / "evaluation" / "configs"
+CONFIGS = ROOT / "evaluation" / "configs" / "tests_examples"
 
 
 class Log(list):
