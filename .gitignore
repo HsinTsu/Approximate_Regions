@@ -1,35 +1,31 @@
-# virtual env
+# Python environments and cache
 venv/
-
-# python cache
+.venv/
 __pycache__/
-*.pyc
-
-# jupyter
+*.py[cod]
+.pytest_cache/
 .ipynb_checkpoints/
 
-# macOS
+# Local editor and system files
+.vscode/
 .DS_Store
 
-# output
-output/
-out/
-
-# vscode
-.vscode/
-
-# legacy
-legacy
-
-# Data
-data/*
-
-# Evaluation outputs
-evaluations/*
-!evaluations/README.md
-
-# configs
+# Local configuration
 .env*
+!.env.example
 
-# venv
-.venv/*
+# Event logs (keep preparation instructions and toy examples)
+/data/*
+!/data/README.md
+
+# Generated results and legacy experiments
+/output/
+/out/
+/evaluations/*
+!/evaluations/README.md
+/verification/
+legacy
+/evaluation_refactor/
+/evaluation_refactor*.zip
+/approximate_regions_release*.zip
+*.tmp
