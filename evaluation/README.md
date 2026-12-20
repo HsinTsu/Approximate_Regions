@@ -4,15 +4,17 @@ Run commands from the repository root. `run_evaluation.py` is the entry point fo
 
 ## Configurations
 
+All configuration files are located under `evaluation/configs/`.
+
 | Config | Purpose |
 | --- | --- |
 | `full_log.json` | Full-log evaluation (30 configurations per dataset) |
-| `parameter_screening.json` | Screening on bucket 0 (30 configurations per dataset) |
-| `cross_validation.json` | Five-fold CV on buckets 1–5 |
-| `coverage_0.7.json`, `coverage_1.json` | Coverage sensitivity at violation threshold 0.10; coverage 0.85 is in the main grid |
-| `pizza_full_log.json`, `pizza_screening.json`, `pizza_cv.json` | Smaller integration examples for a separately prepared Pizza log |
+| `parameter_screening.json` | Parameter screening on bucket 0 (30 configurations per dataset) |
+| `cross_validation.json` | Five-fold cross-validation |
+| `supplementary/coverage_0.7.json`, `supplementary/coverage_1.json` | Coverage sensitivity evaluation at violation cost threshold 0.1 |
+| `tests_examples/pizza_full_log.json`, `tests_examples/pizza_screening.json`, `tests_examples/pizza_cv.json` | Small-scale evaluation examples using the Pizza log |
 
-All configs are in `evaluation/configs/`. A config can be copied and modified to select datasets, methods or parameters. Use a distinct `run_name` for a new experiment. Paths are relative to the JSON file's location.
+Configurations can be modified to select datasets, methods, and parameters. Use a distinct `run_name` for new experiments. Relative paths are resolved from the location of the configuration file.
 
 | Field | Meaning |
 | --- | --- |
@@ -25,10 +27,12 @@ All configs are in `evaluation/configs/`. A config can be copied and modified to
 | `output` | Result directory, `resume`, `save_models` (PNML), `save_plots` (SVG; single-log only) |
 | `model_selection.top_k` | Maximum selected candidates per method/cost variant (single-log only) |
 | `screening_results_file` | Selection CSV for CV instead of a parameter grid |
+| `conformance` | Optional multiprocessing settings for fitness and precision evaluation |
+| `methods.inductive_miner` | Noise threshold grid and optional Inductive Miner settings |
 
-`violation_cost_violating_freq_no_main` corresponds to AR-I and `violation_cost_violating_freq` to AR-W. Window length is the higher trace-length quantile. The absolute loop, splitting and crossing thresholds use the configured coefficients times the mean business-label frequency, rounded and floored at one. CV derives these input-dependent values on each training log while keeping the screened method parameters fixed.
+`violation_cost_violating_freq_no_main` corresponds to AR-I and `violation_cost_violating_freq` to AR-W. The window length is derived from the configured quantile of trace lengths using the higher interpolation method. The absolute loop, splitting, and crossing thresholds are calculated by multiplying the mean business-label frequency by their respective coefficients, rounding to an integer, and applying a minimum value of one. CV derives these input-dependent values on each training log while keeping the screened method parameters fixed.
 
-Single-log model selection ranks successful candidates by decreasing F1, smaller model size (places plus transitions), and the predefined parameter ordering. Full-log selects one representative per method/cost variant; parameter screening retains up to three for the formal CV config. CLS is parameter-free. The historical selection CSV is described in [reference/README.md](../reference/README.md).
+For full-log evaluation and parameter screening, successful candidates are ranked by F1, followed by smaller model size (places plus transitions) and parameter-specific tie-breaking rules. Full-log evaluation selects one representative per method or cost variant, while the thesis screening configuration retains up to three candidates for cross-validation. Full-log selects one representative per method/cost variant; parameter screening retains up to three for the formal CV config. CLS is parameter-free. The historical selection CSV is described in [reference/README.md](../reference/README.md).
 
 Validate a config and its input paths without running discovery:
 
@@ -70,8 +74,8 @@ Results are written under the configured output directory and run name.
 | `derived_window`, frequency thresholds | Input-dependent discovery parameters |
 | `*_seconds`, `*_reused` | Stage runtimes and reuse indicators |
 
-AR-specific structural fields are empty for methods without TS/regions. Missing measures are blank, not zero. CV aggregates each available measure separately; valid counts can differ across measures. CLS uses zero effective crossing thresholds. Full-log discovery timeout includes TS construction; CV constructs the TS before the discovery timeout. When conformance is reused across candidates, new computation time is zero.
+Transition system and region-related metrics are not applicable to the Inductive Miner and ILP Miner. Missing measures are blank, not zero. CV aggregates each available measure separately; valid counts can differ across measures. CLS uses zero effective crossing thresholds. Full-log discovery timeout includes TS construction; CV constructs the TS before the discovery timeout. When conformance is reused across candidates, new computation time is zero.
 
 ## Resume
 
-Completed component results are written to CSV. Status `ok` denotes a complete result; `partial`, `failed`, and `running` record incomplete cases with separate discovery, fitness and precision status fields. With `output.resume=true`, rerun the same command to skip successful configurations and retry incomplete ones. `--overwrite` reruns specified configurations and replaces their results. Use a new `run_name` if source, input, relevant environment or scientific settings change. Do not mix the original raw CSV schema into these runs. CV requires a completed screening selection or the historical CSV.
+Completed component results are written to CSV. Status `ok` denotes a complete result; `partial`, `failed`, and `running` record incomplete cases with separate discovery, fitness and precision status fields. With `output.resume=true`, rerun the same command to skip successful configurations and retry incomplete ones. `--overwrite` reruns specified configurations and replaces their results. Use a new `run_name` if source, input, relevant environment or scientific settings change. CV requires a completed screening selection or the historical CSV.

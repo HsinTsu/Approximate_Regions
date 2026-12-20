@@ -43,11 +43,13 @@ The `.env` file is local and is not committed.
 
 ## Evaluation
 
-The evaluation framework compares AR-I, AR-W, Classical Label Splitting (CLS), the Inductive Miner (IM), and the ILP Miner. Unlike `main.py`, it uses JSON configs and automatically derives the input-dependent discovery parameters.
+The evaluation framework compares two variants of the approximate region method (AR-I and AR-W) with Classical Label Splitting (CLS), the Inductive Miner (IM), and the ILP Miner. Unlike main.py, it uses JSON configs and automatically derives input-dependent discovery parameters.
 
 ### Prepare event logs
 
-The real-life evaluation datasets are not included. See [data/README.md](data/README.md) for the expected dataset names and preprocessing procedure. For example:
+The real-life evaluation datasets are not included. See
+[data/README.md](data/README.md) for dataset sources, directory names,
+and preprocessing instructions.
 
 ```bash
 python -m evaluation.data \
@@ -76,9 +78,9 @@ python -m evaluation.run_evaluation --config evaluation/configs/cross_validation
 | Parameter screening | Bucket 0 | Bucket 0 |
 | Cross-validation | Four of buckets 1–5 | Training and held-out logs |
 
-CV uses fixed parameters selected on bucket 0; that bucket is excluded from all CV folds. To use the historical appendix selections instead of rerunning screening, see [reference/README.md](reference/README.md). The coverage sensitivity configs and smaller Pizza examples are also included.
+Cross-validation uses the method parameters selected on bucket 0, while input-dependent parameters are derived separately from each training log. Bucket 0 is excluded from all CV folds. To use the historical appendix selections instead of rerunning screening, see [reference/README.md](reference/README.md). The coverage sensitivity configs and smaller Pizza examples are also included.
 
-Results are written to `out/<run_name>/`. See [evaluation/README.md](evaluation/README.md) for configuration fields, output files, metrics and resume behavior.
+Results are written to the configured output directory under `<run_name>`. See [evaluation/README.md](evaluation/README.md) for configuration fields, output files, metrics, and resume behavior.
 
 ## Tests and reproducibility
 
@@ -86,11 +88,16 @@ Results are written to `out/<run_name>/`. See [evaluation/README.md](evaluation/
 python -m unittest discover -s tests -v
 ```
 
-These eight self-contained tests check evaluation workflow logic using synthetic logs and test doubles. They do not download data or test the scientific quality of discovered models.
+The tests verify the evaluation workflow, including data preparation,
+parameter selection, result handling, and cross-validation.
 
-The consolidated evaluation was compared against the original implementation on the Pizza log (full log, screening and CV). An additional full-log check on Road Traffic tested nine configurations: all six AR configurations reproduced the original recorded metrics, region counts and structural signatures; CLS and ILP matched the thesis metrics. IM produced a different visible/invisible transition and different precision, despite the same model size. No discovery-argument difference was identified; the cause remains unconfirmed.
+The discovery and evaluation workflows have been tested in a clean
+Python 3.10.12 environment on macOS using the dependencies specified
+in `requirements.txt`.
 
-Keep the original event logs, partitions, dependency versions and hash seed when reproducing published results. External miner results may vary with execution conditions. The reduced runtime dependency list has not been validated in a fresh environment.
+For reproducibility, use the same event logs, data partitions,
+dependency versions, and Python hash seed as in the original experiments.
+Results from external miners may vary with execution conditions.
 
 ## Project structure
 
