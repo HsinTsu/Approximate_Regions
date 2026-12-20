@@ -1,0 +1,41 @@
+{
+  "evaluation_type": "cross_validation",
+  "run_name": "five_fold_cv",
+  "data_root": "../../data/processed",
+  "datasets": [
+    "Road_Traffic_Fine_Management_Process",
+    "Sepsis_Cases",
+    "Hospital_Billing",
+    "Loan_Application_Process",
+    "Volvo_IT_incident_and_problem_management"
+  ],
+  "methods": {
+    "approximate_regions": {},
+    "classical_label_splitting": {},
+    "ilp_miner": {},
+    "inductive_miner": {}
+  },
+  "automatic_parameters": {
+    "view": "set",
+    "direction": "backward",
+    "window_quantile": 0.9,
+    "c_loop": 0.1,
+    "c_split": 0.1,
+    "c_cross": 0.02,
+    "min_self_loop_freq_ratio_to_state": 0.2,
+    "min_main_behaviour_coverage_ratio": 0.85,
+    "min_crossing_freq_ratio": 0.05
+  },
+  "timeouts": {
+    "discovery": 900,
+    "fitness": 900,
+    "precision": 900
+  },
+  "output": {
+    "directory": "../../out",
+    "resume": true,
+    "save_models": false,
+    "save_plots": false
+  },
+  "screening_results_file": "../../out/parameter_screening/selected_models.csv"
+}

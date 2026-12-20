@@ -1,0 +1,56 @@
+{
+  "evaluation_type": "parameter_screening",
+  "run_name": "pizza_screening_test",
+  "data_root": "../../data/processed",
+  "datasets": [
+    "pizza-log"
+  ],
+  "methods": {
+    "approximate_regions": {
+      "thresholds": [
+        0.025,
+        0.1
+      ],
+      "violation_cost_functions": [
+        "violation_cost_violating_freq_no_main",
+        "violation_cost_violating_freq"
+      ]
+    },
+    "classical_label_splitting": {},
+    "inductive_miner": {
+      "noise_thresholds": [
+        0.2
+      ]
+    },
+    "ilp_miner": {
+      "alpha_values": [
+        0.5
+      ]
+    }
+  },
+  "automatic_parameters": {
+    "view": "set",
+    "direction": "backward",
+    "window_quantile": 0.9,
+    "c_loop": 0.1,
+    "c_split": 0.1,
+    "c_cross": 0.02,
+    "min_self_loop_freq_ratio_to_state": 0.2,
+    "min_main_behaviour_coverage_ratio": 0.85,
+    "min_crossing_freq_ratio": 0.05
+  },
+  "timeouts": {
+    "discovery": 900,
+    "fitness": 900,
+    "precision": 900
+  },
+  "model_selection": {
+    "top_k": 1
+  },
+  "output": {
+    "directory": "../../out/test",
+    "resume": true,
+    "save_models": true,
+    "save_plots": false
+  }
+}
