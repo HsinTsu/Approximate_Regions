@@ -5,8 +5,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from jupyterlab_server import config
-
 from .data import load_dataset_files, resolve_path
 from .parameters import validate_automatic_parameters
 
